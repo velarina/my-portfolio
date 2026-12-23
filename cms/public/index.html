@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velarina Portfolio CMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/admin/styles.css" />
+  </head>
+  <body>
+    <div id="login-view" class="login-shell">
+      <form id="login-form" class="card login-card">
+        <div class="brand">velarina.</div>
+        <h1>Portfolio CMS</h1>
+        <p class="muted">Sign in to manage content in MySQL and media assets in MinIO.</p>
+        <label>
+          <span>Admin email</span>
+          <input type="email" id="login-email" required placeholder="admin@velarina.local" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="login-password" required placeholder="Enter password" />
+        </label>
+        <p id="login-error" class="error" hidden></p>
+        <button type="submit" class="btn btn-primary">Sign in</button>
+      </form>
+    </div>
+
+    <div id="app-view" class="app-shell" hidden>
+      <aside class="sidebar">
+        <div class="brand">velarina.</div>
+        <nav class="nav" id="sidebar-nav">
+          <button type="button" data-tab="site" class="active">Site &amp; profile</button>
+          <button type="button" data-tab="projects">Projects</button>
+          <button type="button" data-tab="competitions">Competitions</button>
+          <button type="button" data-tab="experience">Experience &amp; toolkit</button>
+          <button type="button" data-tab="media">Media library (MinIO)</button>
+        </nav>
+        <div class="sidebar-footer">
+          <a href="/" target="_blank" rel="noopener noreferrer" class="muted-link">Open live site ↗</a>
+          <button type="button" id="logout-btn" class="btn btn-ghost">Sign out</button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <h1 id="tab-title">Site &amp; profile</h1>
+          <span id="status-toast" class="toast" hidden>Saved</span>
+        </header>
+        <div id="tab-body"></div>
+      </main>
+    </div>
+
+    <script type="module" src="/admin/admin.js"></script>
+  </body>
+</html>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PortfolioProvider } from './context/PortfolioContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
@@ -14,7 +15,7 @@ export default function App() {
   const [activeDeck, setActiveDeck] = useState(null);
 
   return (
-    <>
+    <PortfolioProvider>
       <Navbar />
       <main id="top" className="flex-1">
         <Hero />
@@ -26,7 +27,11 @@ export default function App() {
         <HonorsSection onOpenDeck={setActiveDeck} />
       </main>
       <Footer />
-      <CompetitionLightbox deck={activeDeck} onClose={() => setActiveDeck(null)} />
-    </>
+      <CompetitionLightbox
+        deck={activeDeck}
+        initialSlide={activeDeck?.initialSlide || 0}
+        onClose={() => setActiveDeck(null)}
+      />
+    </PortfolioProvider>
   );
 }

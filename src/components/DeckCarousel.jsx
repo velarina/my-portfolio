@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 
-export default function DeckCarousel({ slides, captions }) {
+export default function DeckCarousel({ slides, captions, lang = 'EN', onExpand }) {
   const [current, setCurrent] = useState(0);
   const startXRef = useRef(null);
   const draggingRef = useRef(false);
@@ -37,7 +37,7 @@ export default function DeckCarousel({ slides, captions }) {
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
-        className="relative aspect-video w-full rounded-slide bg-slide-backdrop overflow-hidden select-none touch-pan-y border border-border-delicate/60"
+        className="relative aspect-video w-full rounded-[14px] bg-[#F2F4F7] overflow-hidden select-none touch-pan-y"
       >
         <div
           className="flex h-full transition-transform duration-300 ease-out"
@@ -46,9 +46,9 @@ export default function DeckCarousel({ slides, captions }) {
           {slides}
         </div>
 
-        {/* Top-right frosted counter pill */}
-        <div className="absolute top-2.5 right-2.5 z-10 frosted-slide-pill border border-border-delicate/70 rounded-full px-2.5 py-0.5 font-mono text-mono-meta text-deep-slate pointer-events-none">
-          {current + 1} / {total}
+        {/* Top-right frosted counter pill with language tag */}
+        <div className="absolute top-2.5 right-2.5 z-10 frosted-slide-pill border border-[#EAE7E1]/80 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-[#242A33] pointer-events-none">
+          {current + 1} / {total} · {lang}
         </div>
 
         {/* Left & right circular frosted prev/next buttons */}
@@ -59,7 +59,7 @@ export default function DeckCarousel({ slides, captions }) {
             goTo(current - 1);
           }}
           aria-label="Previous slide"
-          className="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full frosted-slide-pill border border-border-delicate/80 text-deep-slate inline-flex items-center justify-center transition-colors duration-150 hover:bg-surface-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue"
+          className="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full frosted-slide-pill border border-[#EAE7E1]/80 text-[#242A33] inline-flex items-center justify-center transition-colors duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5D89BA]"
         >
           <span className="material-symbols-outlined text-base" aria-hidden="true">
             chevron_left
@@ -72,17 +72,36 @@ export default function DeckCarousel({ slides, captions }) {
             goTo(current + 1);
           }}
           aria-label="Next slide"
-          className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full frosted-slide-pill border border-border-delicate/80 text-deep-slate inline-flex items-center justify-center transition-colors duration-150 hover:bg-surface-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue"
+          className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full frosted-slide-pill border border-[#EAE7E1]/80 text-[#242A33] inline-flex items-center justify-center transition-colors duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5D89BA]"
         >
           <span className="material-symbols-outlined text-base" aria-hidden="true">
             chevron_right
           </span>
         </button>
+
+        {/* Bottom-right minimal expand button for full-screen lightbox */}
+        {onExpand && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onExpand(current);
+            }}
+            aria-label="Expand slide deck in lightbox"
+            className="absolute bottom-2 right-2 z-10 w-7 h-7 rounded-full frosted-slide-pill border border-[#EAE7E1]/80 text-[#242A33] inline-flex items-center justify-center text-xs font-medium transition-colors duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5D89BA]"
+          >
+            ⤢
+          </button>
+        )}
       </div>
 
-      {/* Centered pagination dots + subtle micro-caption */}
-      <div className="flex flex-col items-center gap-1.5 pt-0.5">
-        <div className="flex items-center justify-center gap-1.5" role="tablist" aria-label="Slide pagination">
+      {/* Centered pagination dots + 1-line active slide caption */}
+      <div className="flex flex-col items-center gap-1 pt-0.5">
+        <div
+          className="flex items-center justify-center gap-1.5"
+          role="tablist"
+          aria-label="Slide pagination"
+        >
           {slides.map((_, index) => (
             <button
               key={index}
@@ -91,13 +110,15 @@ export default function DeckCarousel({ slides, captions }) {
               aria-selected={index === current}
               aria-label={`Go to slide ${index + 1}`}
               onClick={() => goTo(index)}
-              className={`h-1.5 rounded-full transition-all duration-200 ${
-                index === current ? 'w-5 bg-sky-blue' : 'w-1.5 bg-pill-border'
+              className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${
+                index === current ? 'w-5 bg-[#5D89BA]' : 'w-1.5 bg-[#D5DCE4]'
               }`}
             />
           ))}
         </div>
-        <span className="text-xs text-muted-slate">{captions[current]}</span>
+        <span className="text-xs text-[#5F6976] text-center line-clamp-1">
+          {captions[current]}
+        </span>
       </div>
     </div>
   );

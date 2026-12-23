@@ -1,4 +1,38 @@
-node_modules
-dist
+# Dependencies
+node_modules/
+cms/node_modules/
+
+# Production build outputs
+dist/
+dist-ssr/
+build/
+
+# Environment variables & secrets (NEVER commit these)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local database / object storage data directories
+mysql_data/
+minio_data/
+data/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
 .DS_Store
+Thumbs.db
 *.local
+*.swp
+*.swo

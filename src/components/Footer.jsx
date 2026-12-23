@@ -1,12 +1,13 @@
-import { siteMeta } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 
 export default function Footer() {
+  const { siteMeta } = usePortfolio();
   return (
     <footer
       id="contact"
       className="bg-footer-tint text-deep-slate rounded-t-panel pt-16 pb-10 relative overflow-hidden"
     >
-      {/* Dreamy pastel watercolor gradient blooms along the edges echoing the Hero section */}
+      {/* Dreamy pastel watercolor gradient blooms echoing the hero */}
       <div
         className="pointer-events-none absolute -top-24 -left-16 w-96 h-72 rounded-full opacity-55 blur-3xl"
         style={{
@@ -31,22 +32,18 @@ export default function Footer() {
 
       <div className="relative z-10 max-w-6xl mx-auto px-5 md:px-6 flex flex-col gap-10">
         <div className="flex flex-col gap-4 max-w-2xl">
-          <h2 className="font-headline font-semibold text-cta-mobile md:text-cta-desktop text-deep-slate">
-            Let&apos;s build something{' '}
-            <em className="font-serif-editorial italic font-normal text-sky-blue-deep">
-              thoughtful
-            </em>{' '}
-            together.
+          <h2 className="font-headline font-semibold text-heading text-deep-slate">
+            Let&apos;s build something thoughtful together.
           </h2>
-          <p className="text-body-md md:text-body-lg text-muted-slate text-pretty">
+          <p className="text-body text-muted-slate text-pretty max-w-[65ch]">
             Open to Cloud Solution Architect, Cloud Engineer, and Technical Pre-Sales opportunities.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-4">
           <a
             href={`mailto:${siteMeta.email}`}
-            className="inline-flex items-center justify-center rounded-full bg-deep-slate text-white px-6 py-3 text-body-xs font-medium transition-colors duration-150 hover:bg-sky-blue-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue"
+            className="inline-flex items-center justify-center rounded-full bg-deep-slate text-white px-6 py-3 text-meta font-medium transition-colors duration-150 hover:bg-sky-blue-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue"
           >
             {siteMeta.email}
           </a>
@@ -54,7 +51,7 @@ export default function Footer() {
             href={siteMeta.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-full frosted-slide-pill border border-pill-border text-deep-slate px-6 py-3 text-body-xs font-medium transition-colors duration-150 hover:bg-surface-card hover:border-deep-slate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue"
+            className="text-meta font-medium text-deep-slate underline-offset-4 hover:underline hover:text-sky-blue-deep transition-colors duration-150 px-2 py-2"
           >
             LinkedIn ↗
           </a>
@@ -62,19 +59,19 @@ export default function Footer() {
             href={siteMeta.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-full frosted-slide-pill border border-pill-border text-deep-slate px-6 py-3 text-body-xs font-medium transition-colors duration-150 hover:bg-surface-card hover:border-deep-slate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue"
+            className="text-meta font-medium text-deep-slate underline-offset-4 hover:underline hover:text-sky-blue-deep transition-colors duration-150 px-2 py-2"
           >
             GitHub ↗
           </a>
           <a
             href={siteMeta.cvFooterHref}
-            className="inline-flex items-center justify-center rounded-full frosted-slide-pill border border-pill-border text-deep-slate px-6 py-3 text-body-xs font-medium transition-colors duration-150 hover:bg-surface-card hover:border-deep-slate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue"
+            className="text-meta font-medium text-deep-slate underline-offset-4 hover:underline hover:text-sky-blue-deep transition-colors duration-150 px-2 py-2"
           >
             Download CV ↓
           </a>
         </div>
 
-        <div className="pt-8 mt-4 border-t border-footer-divider flex flex-col sm:flex-row items-center justify-between gap-4 text-body-xs text-deep-slate">
+        <div className="pt-8 mt-4 border-t border-footer-divider flex flex-col sm:flex-row items-center justify-between gap-4 text-meta text-muted-slate">
           <span>{siteMeta.copyright}</span>
           <span>{siteMeta.tagline}</span>
         </div>
