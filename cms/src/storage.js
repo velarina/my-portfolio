@@ -117,23 +117,37 @@ export async function ensureBucketAndSeed() {
     }),
   );
 
-  const seedPortraitPath = '/seed-images/portrait.jpg';
-  try {
-    await s3.send(new HeadObjectCommand({ Bucket: bucket, Key: 'portrait.jpg' }));
-  } catch {
+  const seedFiles = [
+    {
+      path: '/seed-images/portrait.jpg',
+      key: 'portrait.jpg',
+      contentType: 'image/jpeg',
+    },
+    {
+      path: '/seed-assets/Velarina-Nurmalakana-CV.pdf',
+      key: 'Velarina-Nurmalakana-CV.pdf',
+      contentType: 'application/pdf',
+    },
+  ];
+
+  for (const item of seedFiles) {
     try {
-      const buf = await fs.readFile(seedPortraitPath);
-      await s3.send(
-        new PutObjectCommand({
-          Bucket: bucket,
-          Key: 'portrait.jpg',
-          Body: buf,
-          ContentType: 'image/jpeg',
-        }),
-      );
-      console.log('Seeded portrait.jpg into MinIO.');
+      await s3.send(new HeadObjectCommand({ Bucket: bucket, Key: item.key }));
     } catch {
-      // No local seed image mounted; skip silently
+      try {
+        const buf = await fs.readFile(item.path);
+        await s3.send(
+          new PutObjectCommand({
+            Bucket: bucket,
+            Key: item.key,
+            Body: buf,
+            ContentType: item.contentType,
+          }),
+        );
+        console.log(`Seeded ${item.key} into MinIO.`);
+      } catch {
+        // Seed asset not mounted; skip silently
+      }
     }
   }
 

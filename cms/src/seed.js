@@ -1,5 +1,6 @@
 export async function seedDatabase(pool, minioPublicUrl) {
   const portraitUrl = `${minioPublicUrl}/portrait.jpg`;
+  const cvUrl = `${minioPublicUrl}/Velarina-Nurmalakana-CV.pdf`;
 
   // site_meta
   const [metaRows] = await pool.query('SELECT COUNT(*) AS count FROM site_meta');
@@ -16,12 +17,20 @@ export async function seedDatabase(pool, minioPublicUrl) {
         'velarina.n@gmail.com',
         'https://github.com/velarina',
         'https://www.linkedin.com/in/velarina',
-        '#contact',
-        '#contact',
+        cvUrl,
+        cvUrl,
         portraitUrl,
         '© 2026 Velarina Nurmalakana',
         'Head in the cloud. Grounded in logic.',
       ],
+    );
+  } else {
+    await pool.query(
+      `UPDATE site_meta
+       SET cv_nav_href = CASE WHEN cv_nav_href IN ('#contact', '#top', '') THEN ? ELSE cv_nav_href END,
+           cv_footer_href = CASE WHEN cv_footer_href IN ('#contact', '#top', '') THEN ? ELSE cv_footer_href END
+       WHERE id = 1`,
+      [cvUrl, cvUrl],
     );
   }
 

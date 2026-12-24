@@ -44,6 +44,9 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <a
             href={siteMeta.cvNavHref}
+            download="Velarina-Nurmalakana-CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden sm:inline-flex items-center justify-center rounded-full bg-butter-yellow text-deep-slate px-5 py-2 text-meta font-medium transition-colors duration-150 hover:bg-deep-slate hover:text-warm-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-blue"
           >
             Download CV ↓
@@ -82,6 +85,9 @@ export default function Navbar() {
             ))}
             <a
               href={siteMeta.cvNavHref}
+              download="Velarina-Nurmalakana-CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
               className="mt-2 inline-flex items-center justify-center rounded-full bg-butter-yellow text-deep-slate px-5 py-2.5 text-body font-medium"
             >

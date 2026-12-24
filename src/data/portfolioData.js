@@ -7,9 +7,8 @@ export const siteMeta = {
   email: 'velarina.n@gmail.com',
   githubUrl: 'https://github.com/velarina',
   linkedinUrl: 'https://www.linkedin.com/in/velarina',
-  // Replace with '/Velarina-Nurmalakana-CV.pdf' once you place your PDF in /public
-  cvNavHref: '#contact',
-  cvFooterHref: '#contact',
+  cvNavHref: '/Velarina-Nurmalakana-CV.pdf',
+  cvFooterHref: '/Velarina-Nurmalakana-CV.pdf',
   portraitUrl: '/images/portrait.jpg',
   copyright: '© 2026 Velarina Nurmalakana',
   tagline: 'Head in the cloud. Grounded in logic.',

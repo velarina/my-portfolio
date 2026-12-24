@@ -65,6 +65,9 @@ export default function Footer() {
           </a>
           <a
             href={siteMeta.cvFooterHref}
+            download="Velarina-Nurmalakana-CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-meta font-medium text-deep-slate underline-offset-4 hover:underline hover:text-sky-blue-deep transition-colors duration-150 px-2 py-2"
           >
             Download CV ↓
